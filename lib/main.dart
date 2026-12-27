@@ -1,29 +1,18 @@
-import 'package:friendly_chat/utils/library.dart';
+import 'package:material_ui/material_ui.dart';
 
-void main() {
-  runApp(
-    const FriendlyChatApp(),
-  );
-}
+import 'screens/home_screen.dart';
+import 'theme.dart';
+
+void main() => runApp(const FriendlyChatApp());
 
 class FriendlyChatApp extends StatelessWidget {
-  const FriendlyChatApp({
-    Key? key,
-  }) : super(key: key);
+  const FriendlyChatApp({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-      debugShowCheckedModeBanner: false,
-      title: 'FriendlyChat',
-      theme: ThemeData(
-        textTheme: GoogleFonts.quicksandTextTheme(
-          Theme.of(context).textTheme,
-        ),
-        primaryColor: kPrimaryColor,
-        accentColor: Color(0xFFD1FFFF),
-      ),
-      home: const HomeScreen(),
-    );
-  }
+  Widget build(BuildContext context) => MaterialApp(
+    debugShowCheckedModeBanner: false,
+    title: 'Friendly Chat',
+    theme: buildTheme(),
+    home: const HomeScreen(),
+  );
 }
